@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tri-Core | C, C++ &amp; Java Compiler Workbench</title>
+  <link rel="stylesheet" href="styles.css?v=39" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="dashboard.html" title="Back to dashboard" aria-label="Tri-Core dashboard">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 36 36" focusable="false">
+          <ellipse cx="18" cy="18" rx="14" ry="6.5" />
+          <ellipse cx="18" cy="18" rx="14" ry="6.5" transform="rotate(60 18 18)" />
+          <ellipse cx="18" cy="18" rx="14" ry="6.5" transform="rotate(-60 18 18)" />
+          <circle class="logo-electron" cx="30" cy="18" r="2.2" />
+          <circle class="logo-nucleus" cx="18" cy="18" r="4" />
+          <path class="logo-code-mark" d="m16.5 16.3-1.8 1.7 1.8 1.7m3-3.4 1.8 1.7-1.8 1.7" />
+        </svg>
+      </div>
+      <div>
+        <h1>Tri-Core Compiler</h1>
+        <p class="subtitle">C &bull; C++ &bull; Java &mdash; 6-Phase Compiler Construction Workbench</p>
+      </div>
+    </a>
+
+    <div class="controls">
+      <label class="control-group">
+        <span>Language</span>
+        <select id="language-select">
+          <option value="c">C</option>
+          <option value="cpp">C++</option>
+          <option value="java">Java</option>
+        </select>
+      </label>
+      <label class="control-group">
+        <span>Theme</span>
+        <select id="theme-select" aria-label="Color theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <nav class="editor-menu-bar" aria-label="Editor menu">
+    <div class="menu-navigation">
+      <div class="menu-group">
+        <button class="menu-trigger" type="button" data-menu-trigger="file" aria-expanded="false">File</button>
+        <div class="menu-dropdown hidden" data-menu="file" role="menu">
+          <button type="button" role="menuitem" data-action="download">Download source <span class="menu-shortcut">Ctrl+Shift+S</span></button>
+          <button type="button" role="menuitem" data-action="download-project">Download project folder</button>
+          <button type="button" role="menuitem" data-action="rename">Rename file</button>
+        </div>
+      </div>
+      <div class="menu-group">
+        <button class="menu-trigger" type="button" data-menu-trigger="edit" aria-expanded="false">Edit</button>
+        <div class="menu-dropdown hidden" data-menu="edit" role="menu">
+          <button type="button" role="menuitem" data-action="undo">Undo <span class="menu-shortcut">Ctrl+Z</span></button>
+          <button type="button" role="menuitem" data-action="redo">Redo <span class="menu-shortcut">Ctrl+Y</span></button>
+          <button type="button" role="menuitem" data-action="select-all">Select all <span class="menu-shortcut">Ctrl+A</span></button>
+        </div>
+      </div>
+      <div class="menu-group">
+        <button class="menu-trigger" type="button" data-menu-trigger="view" aria-expanded="false">View</button>
+        <div class="menu-dropdown hidden" data-menu="view" role="menu">
+          <button type="button" role="menuitem" data-action="toggle-line-numbers">Toggle line numbers</button>
+        </div>
+      </div>
+      <div class="menu-group">
+        <button class="menu-trigger" type="button" data-menu-trigger="insert" aria-expanded="false">Insert</button>
+        <div class="menu-dropdown hidden" data-menu="insert" role="menu">
+          <button type="button" role="menuitem" data-action="add-cell">Code cell</button>
+        </div>
+      </div>
+      <div class="menu-group">
+        <button class="menu-trigger" type="button" data-menu-trigger="runtime" aria-expanded="false">Runtime</button>
+        <div class="menu-dropdown hidden" data-menu="runtime" role="menu">
+          <button type="button" role="menuitem" data-action="run-cell">Run active cell <span class="menu-shortcut">Ctrl+Enter</span></button>
+          <button type="button" role="menuitem" data-action="run-all">Run all cells</button>
+        </div>
+      </div>
+      <div class="menu-group">
+        <button class="menu-trigger" type="button" data-menu-trigger="tools" aria-expanded="false">Tools</button>
+        <div class="menu-dropdown hidden" data-menu="tools" role="menu">
+          <button type="button" role="menuitem" data-action="syntax-suggestions">Syntax suggestions <span class="menu-shortcut">Ctrl+Space</span></button>
+        </div>
+      </div>
+      <div class="menu-group">
+        <button class="menu-trigger" type="button" data-menu-trigger="help" aria-expanded="false">Help</button>
+        <div class="menu-dropdown hidden" data-menu="help" role="menu">
+          <button type="button" role="menuitem" data-action="shortcuts">Keyboard shortcuts</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="workspace">
+    <aside class="file-manager" aria-label="Project files">
+      <nav class="file-activity-rail" aria-label="Workspace tools">
+        <button class="activity-button active" type="button" data-activity-action="files" title="Files" aria-label="Show project files" aria-expanded="false" aria-controls="file-manager-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zM4 17h2v2H4zm4 0h12v2H8z" /></svg>
+        </button>
+        <button class="activity-button" type="button" data-activity-action="new-file" title="New source file" aria-label="Create a new source file">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z" /></svg>
+        </button>
+        <button class="activity-button" type="button" data-activity-action="editor" title="Code editor" aria-label="Focus the code editor">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.2 5.6 1.4 1.4L5.6 11l4 4-1.4 1.4L2.8 11zm7.6 0 5.4 5.4-5.4 5.4-1.4-1.4 4-4-4-4z" /></svg>
+        </button>
+        <button class="activity-button" type="button" data-activity-action="project" title="Project name" aria-label="Edit project name">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm2 2v12h14V7h-7.8l-2-2H5z" /></svg>
+        </button>
+        <button class="activity-button" type="button" data-activity-action="download" title="Download project folder" aria-label="Download project folder">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9l3-3 1.4 1.4L12 16l-5.4-5.6L8 9l3 3zm-6 15h14v3H5z" /></svg>
+        </button>
+      </nav>
+      <section id="file-manager-panel" class="file-manager-panel" aria-label="Project files panel" inert>
+        <div class="file-manager-heading">
+          <strong>Files</strong>
+          <button id="new-file-btn" class="file-manager-icon-btn" type="button" title="Create new file" aria-label="Create new file">＋</button>
+        </div>
+        <label class="project-folder-control">
+          <span aria-hidden="true">▰</span>
+          <input id="project-name" type="text" value="untitled_project" aria-label="Project folder name" maxlength="80" spellcheck="false" />
+        </label>
+        <div id="draft-status" class="file-draft-status" role="status">Changes are saved in this browser</div>
+        <div id="project-file-list" class="project-file-list" role="list" aria-label="Files in project"></div>
+        <div class="file-manager-footer">
+          <button id="download-project-btn" class="download-project-btn" type="button">Download folder (.zip)</button>
+        </div>
+      </section>
+      </div>
+    </aside>
+    <div class="notebook-column">
+      <div id="cells-container" class="cells-container">
+        <section class="editor-pane notebook-cell" data-cell-id="1">
+          <div class="pane-header">
+            <span class="cell-title"><span class="cell-language-dot"></span><span class="cell-file-name" contenteditable="true" role="textbox" aria-label="Rename source file" spellcheck="false" title="Click to rename this file">main.c</span><span class="cell-number">1</span></span>
+            <div class="cell-actions">
+              <button class="btn-cell-run" type="button" title="Compile and run this cell">▶ Run</button>
+              <button class="btn-cell-maximize" type="button" title="Maximize cell" aria-label="Maximize cell" aria-pressed="false">⛶</button>
+            </div>
+            <span class="cursor-pos muted">Ln 1, Col 1</span>
+          </div>
+          <div class="editor-wrapper">
+            <div class="line-numbers" aria-hidden="true">1</div>
+            <div class="editor-stage">
+              <pre class="highlight-layer" aria-hidden="true"><code class="highlight-code"></code></pre>
+              <textarea class="code-editor" aria-label="Source code cell 1" placeholder="Start typing for suggestions · Ctrl+Space for syntax list" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+              <div class="autocomplete-popup hidden" role="listbox"></div>
+            </div>
+          </div>
+          <section class="output-cell hidden" aria-label="Cell 1 output">
+            <div class="output-cell-header">
+              <span class="output-cell-title"><span class="output-dot"></span> Output</span>
+              <span class="execution-count"></span>
+            </div>
+            <div class="console"><span class="console-text"></span><span class="interactive-input-box hidden"><input type="text" class="interactive-stdin" aria-label="Program input for cell 1" placeholder="Enter input" /><button class="inline-send-btn" type="button" title="Send input">↵</button></span></div>
+            <div class="output-meta"><div class="stats-row exec-stats"></div><div class="cell-details-mount"></div></div>
+          </section>
+        </section>
+
+        <div class="notebook-actions">
+          <button id="add-cell-btn" class="add-cell-btn" type="button"><span aria-hidden="true">＋</span> Add code cell</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <template id="code-cell-template">
+    <section class="editor-pane notebook-cell" data-cell-id="">
+      <div class="pane-header">
+        <span class="cell-title"><span class="cell-language-dot"></span><span class="cell-file-name" contenteditable="true" role="textbox" aria-label="Rename source file" spellcheck="false" title="Click to rename this file"></span><span class="cell-number"></span></span>
+        <div class="cell-actions">
+          <button class="btn-cell-run" type="button" title="Compile and run this cell">▶ Run</button>
+          <button class="btn-cell-maximize" type="button" title="Maximize cell" aria-label="Maximize cell" aria-pressed="false">⛶</button>
+          <button class="btn-cell-remove" type="button" title="Remove this cell" aria-label="Remove code cell">×</button>
+        </div>
+        <span class="cursor-pos muted">Ln 1, Col 1</span>
+      </div>
+      <div class="editor-wrapper">
+        <div class="line-numbers" aria-hidden="true">1</div>
+        <div class="editor-stage">
+          <pre class="highlight-layer" aria-hidden="true"><code class="highlight-code"></code></pre>
+          <textarea class="code-editor" aria-label="Source code cell" placeholder="Start typing for suggestions · Ctrl+Space for syntax list" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+          <div class="autocomplete-popup hidden" role="listbox"></div>
+        </div>
+      </div>
+      <section class="output-cell hidden" aria-label="Cell output">
+        <div class="output-cell-header">
+          <span class="output-cell-title"><span class="output-dot"></span> Output</span>
+          <span class="execution-count"></span>
+        </div>
+        <div class="console"><span class="console-text"></span><span class="interactive-input-box hidden"><input type="text" class="interactive-stdin" aria-label="Program input" placeholder="Enter input" /><button class="inline-send-btn" type="button" title="Send input">↵</button></span></div>
+        <div class="output-meta"><div class="stats-row exec-stats"></div><div class="cell-details-mount"></div></div>
+      </section>
+    </section>
+  </template>
+
+  <template id="compiler-details-template">
+    <details class="cell-inspector">
+      <summary>Compiler details</summary>
+      <section class="output-pane">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="tokens">Tokens <span class="badge badge-tokens">0</span></button>
+          <button class="tab" data-tab="ast">AST Tree</button>
+          <button class="tab" data-tab="symbols">Symbol Table <span class="badge badge-symbols">0</span></button>
+          <button class="tab" data-tab="ir">IR (TAC) &amp; Optimizer</button>
+          <button class="tab" data-tab="assembly">Target Assembly</button>
+        </div>
+        <div class="tab-content active" data-panel="tokens">
+          <div class="filter-bar"><input type="text" class="token-filter" placeholder="Filter tokens by type or value..." /></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Type</th><th>Lexeme</th><th>Line</th><th>Col</th></tr></thead>
+              <tbody class="tokens-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tab-content" data-panel="ast">
+          <div class="ast-toolbar"><button class="btn-small ast-expand-all">Expand All</button><button class="btn-small ast-collapse-all">Collapse All</button></div>
+          <div class="ast-tree"></div>
+        </div>
+        <div class="tab-content" data-panel="symbols">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Kind</th><th>Type</th><th>Scope</th><th>Line</th></tr></thead>
+              <tbody class="symbols-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tab-content" data-panel="ir">
+          <div class="stats-row opt-stats"></div>
+          <div class="ir-split">
+            <div class="ir-col"><h3>Unoptimized Three-Address Code</h3><pre class="code-block ir-unoptimized"></pre></div>
+            <div class="ir-col"><h3>Optimized Three-Address Code</h3><pre class="code-block ir-optimized"></pre></div>
+          </div>
+        </div>
+        <div class="tab-content" data-panel="assembly">
+          <div class="pane-subhead">Tri-Core Stack-Based Virtual Machine Assembly</div>
+          <pre class="code-block assembly-output"></pre>
+        </div>
+      </section>
+    </details>
+  </template>
+
+  <script src="app.js?v=23"></script>
+</body>
+</html>

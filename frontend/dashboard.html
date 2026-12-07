@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17191b" />
+  <title>Tri-Core | Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css?v=5" />
+</head>
+<body>
+  <header class="dashboard-topbar">
+    <a class="dashboard-brand" href="dashboard.html" aria-label="Tri-Core dashboard">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+      <span class="brand-name">Tri-Core</span>
+    </a>
+
+    <label class="search-box">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="notebook-search" type="search" placeholder="Search notebooks" autocomplete="off" aria-label="Search notebooks" />
+      <kbd>Ctrl K</kbd>
+    </label>
+
+    <div class="topbar-actions">
+      <label class="theme-control" aria-label="Color theme">
+        <span aria-hidden="true">◐</span>
+        <select id="dashboard-theme" aria-label="Color theme">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </label>
+      <button class="icon-button" type="button" title="Tri-Core compiler tools" aria-label="Tri-Core compiler tools">⠿</button>
+      <div class="avatar" aria-label="Tri-Core user">TC</div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <section class="welcome-row" aria-labelledby="welcome-title">
+      <div>
+        <p class="eyebrow">YOUR COMPILER WORKSPACE</p>
+        <h1 id="welcome-title">Build something brilliant.</h1>
+        <p class="welcome-copy">Write, compile, and explore C, C++ and Java — all in your browser.</p>
+      </div>
+      <div class="welcome-mark" aria-hidden="true">
+        <span class="orbit orbit-one"><span class="orbit-electron electron-c">C</span></span>
+        <span class="orbit orbit-two"><span class="orbit-electron electron-cpp">C++</span></span>
+        <span class="orbit orbit-three"><span class="orbit-electron electron-java">J</span></span>
+        <span class="orbit-core">TC</span>
+      </div>
+    </section>
+
+    <section class="launch-actions" aria-label="Create or upload a notebook">
+      <label class="language-picker">
+        <span>Start with</span>
+        <select id="new-language" aria-label="New notebook language">
+          <option value="c">C</option>
+          <option value="cpp">C++</option>
+          <option value="java">Java</option>
+        </select>
+      </label>
+      <button id="new-notebook" class="button button-primary" type="button"><span aria-hidden="true">＋</span> New notebook</button>
+      <button id="upload-notebook" class="button button-secondary" type="button"><span aria-hidden="true">↑</span> Upload source</button>
+      <input id="source-upload" type="file" accept=".c,.cpp,.java,.h,.hpp,.txt" hidden />
+      <span class="launch-hint">Your work is saved in this browser</span>
+    </section>
+
+    <div class="section-heading featured-heading">
+      <div>
+        <h2>Explore Tri-Core</h2>
+        <p>Pick up a language and start experimenting.</p>
+      </div>
+      <a class="text-link" href="index.html?new=1&amp;language=c">Open compiler <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <section class="featured-grid" aria-label="Example notebooks">
+      <button class="feature-card" type="button" data-example="welcome" data-search="welcome to tri-core c hello world basics">
+        <span class="feature-icon icon-c">C</span>
+        <span class="feature-title">Welcome to Tri-Core</span>
+        <span class="feature-description">Say hello, then explore how your program is compiled.</span>
+        <span class="feature-meta"><span class="language-dot dot-c"></span> C <span class="meta-separator">·</span> Getting started <span class="card-arrow">↗</span></span>
+      </button>
+      <button class="feature-card" type="button" data-example="cpp" data-search="c++ cpp functions variables loops">
+        <span class="feature-icon icon-cpp">C<span>++</span></span>
+        <span class="feature-title">C++ essentials</span>
+        <span class="feature-description">Practice functions, loops, and standard output.</span>
+        <span class="feature-meta"><span class="language-dot dot-cpp"></span> C++ <span class="meta-separator">·</span> Fundamentals <span class="card-arrow">↗</span></span>
+      </button>
+      <button class="feature-card" type="button" data-example="java" data-search="java class main method basics">
+        <span class="feature-icon icon-java">J</span>
+        <span class="feature-title">Java quick start</span>
+        <span class="feature-description">Create a class and run your first Java main method.</span>
+        <span class="feature-meta"><span class="language-dot dot-java"></span> Java <span class="meta-separator">·</span> Getting started <span class="card-arrow">↗</span></span>
+      </button>
+      <a class="feature-card architecture-card" href="index.html?new=1&amp;language=c">
+        <span class="feature-icon icon-architecture" aria-hidden="true">⌘</span>
+        <span class="feature-title">Inside the compiler</span>
+        <span class="feature-description">Inspect tokens, syntax trees, optimization, and VM assembly.</span>
+        <span class="feature-meta"><span class="language-dot dot-architecture"></span> 6 phases <span class="meta-separator">·</span> Compiler tour <span class="card-arrow">↗</span></span>
+      </a>
+    </section>
+
+    <section class="dashboard-content">
+      <div class="recent-section">
+        <div class="section-heading recent-heading">
+          <div>
+            <h2>Recent notebooks</h2>
+            <p id="recent-caption">Continue where you left off.</p>
+          </div>
+          <span class="recent-folder-icon" aria-hidden="true">▱</span>
+        </div>
+        <div id="recent-list" class="recent-list" aria-live="polite"></div>
+        <div id="search-empty" class="empty-state" hidden>
+          <span aria-hidden="true">⌕</span>
+          <strong>No notebooks found</strong>
+          <p>Try a different search, or create a new notebook.</p>
+        </div>
+      </div>
+
+      <aside class="whats-new" aria-labelledby="whats-new-title">
+        <h2 id="whats-new-title">Your compiler toolkit</h2>
+        <p class="aside-intro">Everything you need to follow a program from source to execution.</p>
+        <a class="tool-item" href="index.html?new=1&amp;language=c">
+          <span class="tool-icon tool-blue" aria-hidden="true">⌘</span>
+          <span><strong>Six compiler phases</strong><small>Lexing, parsing, semantic checks, IR, optimization, and code generation.</small></span>
+          <span class="tool-chevron" aria-hidden="true">›</span>
+        </a>
+        <a class="tool-item" href="index.html?new=1&amp;language=cpp">
+          <span class="tool-icon tool-purple" aria-hidden="true">⚡</span>
+          <span><strong>Tri-Core virtual machine</strong><small>Run programs in a custom stack-based VM with interactive input.</small></span>
+          <span class="tool-chevron" aria-hidden="true">›</span>
+        </a>
+        <a class="tool-item" href="index.html?new=1&amp;language=c">
+          <span class="tool-icon tool-green" aria-hidden="true">i</span>
+          <span><strong>Compiler guide</strong><small>Learn about supported syntax and the architecture behind the workbench.</small></span>
+          <span class="tool-chevron" aria-hidden="true">›</span>
+        </a>
+      </aside>
+    </section>
+
+    <footer class="dashboard-footer"><span class="footer-mark">TC</span> Tri-Core Compiler Workbench <span>·</span> Learn by building.</footer>
+  </main>
+
+  <script src="dashboard.js?v=3"></script>
+</body>
+</html>
